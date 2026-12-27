@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Marklet SPA re-render repro</title>
+  </head>
+  <body>
+    <main id="app"></main>
+    <script>
+      const app = document.getElementById('app');
+
+      function renderInitial() {
+        app.innerHTML = [
+          '<article>',
+          '  <p>Intro: first note. Target sentence. End of original.</p>',
+          '  <p>Other: second note. Target sentence. Different ending.</p>',
+          '</article>',
+        ].join('\n');
+      }
+
+      function renderAfterUpdate() {
+        // Simulates a SPA re-render 2 seconds after load that prepends a card
+        // with the same prefix at the original character offset while moving
+        // the true original sentence lower in the document.
+        app.innerHTML = [
+          '<article>',
+          '  <p>Intro: first note. Target sentence. Updated ending.</p>',
+          '  <p>Intro: first note. Target sentence. End of original.</p>',
+          '</article>',
+        ].join('\n');
+        app.dataset.rerendered = 'true';
+      }
+
+      renderInitial();
+      window.setTimeout(renderAfterUpdate, 2000);
+    </script>
+  </body>
+</html>

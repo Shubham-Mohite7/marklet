@@ -110,9 +110,12 @@ export function resolveAnchor(anchor: TextAnchor, map: TextNodeMap): ResolvedAnc
   // page may have shifted: a different occurrence with intact prefix/suffix is
   // a better match than an offset that now lands on unrelated look-alike text.
   let best: { offset: number; score: number } | null = null;
+  const maxContextScore = (anchor.prefix ? 4 : 0) + (anchor.suffix ? 4 : 0);
   if (map.text.slice(anchor.textOffset, anchor.textOffset + exact.length) === exact) {
     const fastScore = contextScore(map, anchor.textOffset, anchor);
-    if (fastScore >= 4) return makeParts(map, anchor.textOffset, exact.length);
+    if (maxContextScore > 0 && fastScore === maxContextScore) {
+      return makeParts(map, anchor.textOffset, exact.length);
+    }
     best = { offset: anchor.textOffset, score: fastScore };
   }
   // search all occurrences, pick best context score, tie-break by distance to stored offset

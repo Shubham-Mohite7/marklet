@@ -6,7 +6,7 @@ Marklet is one maintainer plus a growing set of contributors, working in evening
 
 ## Principles
 
-1. **Nothing lost, nothing silent.** A clip that disappears, a note overwritten by a sync, or a page that fails to restore a highlight is worse than a missing feature. Reliability work outranks new capability.
+1. **Nothing lost, nothing silent.** A clip that disappears, a note overwritten by a sync, or a page that fails to restore a highlight is worse than a missing feature. Reliability work outranks new capability. Known anchoring limit on SPAs: if a re-render deletes the highlighted sentence while leaving a duplicate, or keeps identical 32-character prefixes and suffixes around multiple copies, best-effort quote matching can still land on the wrong copy. Repro fixture: `test/fixtures/spa-rerender.html`.
 2. **Local-first is not negotiable.** No account, no Marklet-hosted service, no telemetry. Sync stays an optional pointer to storage the user already owns.
 3. **Every permission must be explainable in one sentence.** If a feature needs a new permission, it needs a line in the store listing and in `docs/privacy.md` before it ships.
 4. **Small surface, honest limits.** If it does not work on PDFs, say so in the README rather than implying it does.

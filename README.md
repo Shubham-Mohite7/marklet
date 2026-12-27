@@ -45,7 +45,7 @@ Two caveats on that table. Rows come from each product's public description as o
 - **Sync is not real-time.** One JSON bundle, per-item last-write-wins, plus a conflict queue you review by hand. It is not a CRDT, so two devices editing offline will produce conflicts.
 - **No password reset, because there is no account.** If the browser profile is lost and you never exported or synced, the library is gone. Export is one click.
 - **Credentials are encrypted at rest, not sealed against a compromised profile.** The WebDAV password is AES-GCM encrypted, but the key derives from the extension runtime id and a local salt. It keeps plaintext out of storage dumps, DevTools and backups; it does not survive someone taking the whole browser profile. See [docs/privacy.md](docs/privacy.md).
-- **Highlights can be lost on a rewritten page.** The card is never lost; it stays in the library and can be re-linked.
+- **Highlights can be lost or drift on a heavily rewritten page.** After an SPA re-render, Marklet scores all occurrences by both prefix and suffix before falling back to offset distance. A highlight can still move to another copy if the original sentence is deleted while a duplicate remains, or if two copies share the exact same 32-character prefix and suffix. The card is never lost; it stays in the library and can be re-linked.
 - **Two UI languages.** English and 简体中文.
 
 ## Installation

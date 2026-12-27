@@ -266,4 +266,19 @@ describe('anchor resolution', () => {
     );
     expect(found?.offset).toBe(2);
   });
+
+  it('does not stop at a partial-context match at the stored offset after a re-render', () => {
+    const text = 'Intro: first note. Target sentence. Updated ending.\nIntro: first note. Target sentence. End of original.';
+    const originalOffset = text.lastIndexOf('Target sentence.');
+    const found = resolveAnchor(
+      {
+        exact: 'Target sentence.',
+        prefix: 'Intro: first note. ',
+        suffix: ' End of original.',
+        textOffset: text.indexOf('Target sentence.'),
+      },
+      map(text),
+    );
+    expect(found?.offset).toBe(originalOffset);
+  });
 });
